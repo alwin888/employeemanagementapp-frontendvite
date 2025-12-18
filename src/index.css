@@ -1,0 +1,374 @@
+/* ==================================================
+   Global Font & Reset
+================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+body {
+  margin: 10px;
+  background-color: #d8e3f7;
+  color: #042b5f;
+}
+
+/* ==================================================
+   Typography
+================================================== */
+
+h1,
+h2,
+h3,
+h4,
+p {
+  color: #042b5f;
+}
+
+h3 {
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* ==================================================
+   Global Layout
+================================================== */
+
+main {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.page-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-title {
+  margin-bottom: 1.5rem;
+}
+
+/* Narrow pages (forms, promote, etc.) */
+.form-page {
+  max-width: 500px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.app-layout {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ==================================================
+   Footer
+================================================== */
+
+.app-footer {
+  margin-top: 3rem;          /* 🔑 space above footer */
+  padding: 1.5rem 1rem;
+  text-align: center;        /* 🔑 center text */
+  color: #666;
+  font-size: 0.85rem;
+}
+
+/* ==================================================
+   Home Page
+================================================== */
+
+.home-banner {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.home-grid {
+  display: grid;
+  gap: 2rem;
+  justify-content: center;
+  justify-items: center;
+}
+
+/* Desktop */
+@media (min-width: 1100px) {
+  .home-grid {
+    grid-template-columns: repeat(4, 250px);
+  }
+}
+
+/* Tablet */
+@media (min-width: 600px) and (max-width: 1099px) {
+  .home-grid {
+    grid-template-columns: repeat(2, 250px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-card {
+  width: 250px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.75rem;
+  text-align: center;
+
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.home-card p {
+  font-size: 0.9rem;
+}
+
+.home-card small {
+  margin-top: auto;
+  color: #666;
+}
+
+/* ==================================================
+   Tables
+================================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  margin-top: 1rem;
+}
+
+thead tr {
+  background-color: #044599;
+  color: #ffffff;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  border-bottom: 1px solid #ddd;
+}
+
+td {
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background-color: #f2f6ff;
+}
+
+.table-empty {
+  padding: 16px;
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* ==================================================
+   Table Controls (Filters & Paging)
+================================================== */
+
+.table-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+}
+
+.table-controls select,
+.table-controls input {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.table-controls input {
+  width: 70px;
+}
+
+/* ==================================================
+   Search Card (Find Employee)
+================================================== */
+
+.search-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #f5f7fa;
+  border-radius: 8px;
+  justify-content: center;
+}
+
+.search-card input {
+  flex: 1;
+  max-width: 240px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.search-card button {
+  padding: 10px 16px;
+  background-color: #044599;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.search-card button:hover {
+  background-color: #033b80;
+}
+
+/* ==================================================
+   Forms
+================================================== */
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* ==================================================
+   Buttons
+================================================== */
+
+.primary-button {
+  padding: 10px;
+  background-color: #044599;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.primary-button:hover:not(:disabled) {
+  background-color: #033b80;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================================================
+   Errors & Messages
+================================================== */
+
+.form-error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.error-text {
+  color: red;
+  margin-top: 1rem;
+}
+
+.employee-info {
+  margin-top: 2rem;
+}
+
+/* ==================================================
+   Snackbar / Toast
+================================================== */
+
+.snackbar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.snackbar.success {
+  background-color: #2e7d32;
+}
+
+.snackbar.error {
+  background-color: #d32f2f;
+}
+
+/* ==================================================
+   Badges
+================================================== */
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: #4caf50;
+  color: #ffffff;
+  font-size: 0.75rem;
+  display: inline-block;
+}
